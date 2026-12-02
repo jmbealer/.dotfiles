@@ -59,6 +59,19 @@
       theme = "nvim-dark";
       enableBashIntegration = true;
     };
+
+    steam = {
+      enable = true;
+      gamescopeSession.enable = true;
+      remotePlay.openFirewall = true;
+    };
+
+    # Network analysis & diagnostics with appropriate capabilities
+    mtr.enable = true;
+    wireshark = {
+      enable = true;
+      package = pkgs.wireshark;
+    };
   }; # end of programs
 
   nixpkgs = {
@@ -124,11 +137,17 @@
     fwupd.enable = true;
     openssh.enable = true;
     speechd.enable = true;
+
+    udev.extraRules = ''
+      KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="3434", MODE="0666"'';
+    # KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="3434", MODE="0660", TAG+="uaccess"'';
   }; # end of services
 
   hardware = {
     # Hardware & Drivers
     graphics.enable = true;
+    steam-hardware.enable = true;
+    graphics.enable32Bit = true;
     enableRedistributableFirmware = true;
 
     bluetooth = {

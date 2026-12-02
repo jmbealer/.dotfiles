@@ -31,10 +31,10 @@
     yazi = {
       enable = true;
       enableBashIntegration = true;
+      package = pkgs.yazi.override { _7zz = pkgs._7zz-rar; };
       plugins = with pkgs.yaziPlugins; {
         full-border = full-border;
         starship = starship;
-        glow = glow;
         ouch = ouch;
         mediainfo = mediainfo;
         piper = piper;
@@ -43,61 +43,79 @@
         require("full-border"):setup()
         require("starship"):setup()
       '';
+      keymap = {
+        mgr.prepend_keymap = [
+          {
+            on = [ "C" ];
+            run = "plugin ouch";
+            desc = "Compress with ouch";
+          }
+        ];
+      };
       settings = {
         mgr = {
           show_hidden = true;
           show_symlink = true;
           sort_dirs_first = true;
         };
-        opener = {
-          view = [
+        open = {
+          prepend_rules = [
             {
-              run = ''kitty +kitten icat "$@"'';
-              block = true;
-              desc = "View Image";
+              mime = "image/*";
+              use = "image";
+            }
+            {
+              mime = "application/epub+zip";
+              use = "ebook";
+            }
+            {
+              url = "*.epub";
+              use = "ebook";
+            }
+          ];
+        };
+        opener = {
+          image = [
+            {
+              run = ''loupe "$@"'';
+              orphan = true;
+              desc = "Open Image with Loupe";
+            }
+          ];
+          ebook = [
+            {
+              run = ''zathura "$@"'';
+              orphan = true;
+              desc = "Read Ebook with Zathura";
             }
           ];
         };
         plugin = {
+          prepend_preloaders = [
+            {
+              mime = "{audio,video}/*";
+              run = "mediainfo";
+            }
+          ];
           prepend_previewers = [
             {
-              name = "*.md";
-              run = "glow";
+              url = "*.md";
+              run = ''piper -- CLICOLOR_FORCE=1 glow -w=$w -s=dark "$1"'';
             }
             {
-              name = "*.epub";
-              run = "mutool draw -F png -o - \"$1\" 1 | kitty +kitten icat";
+              url = "*.epub";
+              run = ''piper -- ebook-meta "$1"'';
             }
             {
-              mime = "application/*zip";
+              mime = "application/{*zip,tar,bzip2,7z*,rar,xz,zstd,java-archive}";
               run = "ouch";
             }
             {
-              mime = "application/x-tar";
-              run = "ouch";
-            }
-            {
-              mime = "application/x-bzip2";
-              run = "ouch";
-            }
-            {
-              mime = "application/x-7z-compressed";
-              run = "ouch";
-            }
-            {
-              mime = "application/x-rar";
-              run = "ouch";
-            }
-            {
-              mime = "audio/*";
+              mime = "{audio,video}/*";
               run = "mediainfo";
             }
             {
-              mime = "video/*";
-              run = "mediainfo";
-            }
-            {
-              name = "*/";
+              url = "*/";
               run = ''piper -- eza -TL=2 --color=always --icons=always --group-directories-first --no-quotes -a "$1"'';
             }
           ];

@@ -219,7 +219,8 @@ in {
       statusline.lualine = {
         enable = true;
         setupOpts.options = {
-          theme = lib.mkForce "auto";
+          # theme = lib.mkForce "auto";
+          options.theme = lib.mkForce "auto";
           globalstatus = true;
           icons_enabled = true;
         };

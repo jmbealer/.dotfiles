@@ -10,7 +10,7 @@
   # Users
   users.users."cipher" = {
     isNormalUser = true;
-    extraGroups = ["wheel" "networkmanager" "input" "video" "backlight" "system76" "jackaudio"];
+    extraGroups = ["wheel" "networkmanager" "input" "video" "backlight" "system76" "jackaudio" "wireshark"];
     packages = with pkgs; [tree];
   };
 

@@ -101,16 +101,16 @@
         mkdir = "mkdir -vp"; # Verbose, create parents
         cat = "bat"; # Use bat instead of cat
 
-        # Yazi / File Navigation
-        tf = "yazi";
-        ft = "yazi";
-        tfd = "yazi ${dotfiles}/";
-        tfc = "yazi ${homeDir}/.config/";
-        ftd = "yazi ${dotfiles}/";
-        ftc = "yazi ${homeDir}/.config/";
-        ftg2 = "yazi ${homeDir}/gdrive/";
-        ftg = "yazi /run/media/cipher/Elements-5TB/gdrive/";
-        ftk = "yazi ${homeDir}/Documents/my-knowledge-base/";
+        # Yazi / File Navigation (using 'y' shell function for CWD sync on exit)
+        tf = "y";
+        ft = "y";
+        tfd = "y ${dotfiles}/";
+        tfc = "y ${homeDir}/.config/";
+        ftd = "y ${dotfiles}/";
+        ftc = "y ${homeDir}/.config/";
+        ftg2 = "y ${homeDir}/gdrive/";
+        ftg = "y /run/media/cipher/Elements-5TB/gdrive/";
+        ftk = "y ${homeDir}/Documents/my-knowledge-base/";
         ck = "cd ${homeDir}/Documents/my-knowledge-base/";
         cc = "cd ${homeDir}/.config";
         cdd = "cd ${dotfiles}";

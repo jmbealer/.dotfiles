@@ -27,7 +27,12 @@
     # wineWowPackages.waylandFull
     wineWow64Packages.waylandFull
     winetricks
+    protonup-qt
+    mangohud
+    gamemode
     scanmem
+    wowup-cf
+    keychron-udev-rules
 
     # Shell & Terminal Utilities
     foot # Wayland terminal emulator
@@ -76,8 +81,6 @@
     github-copilot-cli # GitHub Copilot for the CLI
 
     # File Management & Media
-    (yazi.override {_7zz = _7zz-rar;}) # Terminal file manager with RAR support
-    yaziPlugins.starship # Starship integration for Yazi
     # czkawka # Duplicate file finder
     czkawka-full # Duplicate file finder
     rclone # Rsync for cloud storage
@@ -94,9 +97,44 @@
     glow # Markdown renderer for the terminal
     pandoc # Universal document converter
     gnome-epub-thumbnailer # EPUB thumbnailer
+    calibre # E-book manager, viewer, editor, and format converter
+
+    # SysLinuxOS Administration & Networking Toolkit
+    # Network Analysis, Scanning & Packet Inspection
+    nmap # Network exploration and security auditing
+    wireshark # Graphical network protocol analyzer
+    etherape # Graphical network traffic monitor
+    # ettercap # Multipurpose network sniffer/interceptor
+    # packet-sender # Send and receive custom TCP, UDP, SSL packets
+    iperf3 # Network throughput and bandwidth measurement
+    mtr # Network diagnostic tool (ping + traceroute)
+    tcpdump # Command-line packet analyzer
+    nethogs # Per-process bandwidth monitor
+    iftop # Real-time bandwidth monitor by interface
+    bmon # Visual network bandwidth monitor
+    ipcalc # IPv4/IPv6 address and subnet calculator
+    speedtest-cli # Command-line internet bandwidth tester
+    dnsutils # DNS utilities (dig, nslookup)
+    whois # WHOIS client
+    netcat-openbsd # TCP/IP swiss army knife
+    socat # Multipurpose bidirectional relay
+
+    # Remote Administration & Serial Consoles
+    remmina # Multi-protocol remote desktop client (RDP, VNC, SSH, SPICE)
+    putty # Classic SSH, Telnet, and serial communication client
+    minicom # Friendly menu-driven serial communication program
+    picocom # Minimal dumb-terminal serial emulation program
+    filezilla # Graphical FTP, FTPS, and SFTP client
+
+    # Hardware & System Diagnostics
+    ethtool # Query and control network driver and hardware settings
+    smartmontools # S.M.A.R.T. storage health monitoring
 
     # Desktop Environment & Hyprland
     system76-keyboard-configurator # Config tool for System76 keyboards
+    system76-power
+    system76-firmware
+    system76-scheduler
     qt5.qtwayland # Wayland support for Qt5
     qt6.qtwayland # Wayland support for Qt6
     xdg-utils # Basic desktop integration utilities
@@ -160,6 +198,7 @@
     wildcard # Simple file search utility
     typespeed # Typing practice game
     keymapp # ZSA keyboard configuration tool
+    zsa-udev-rules
     wiki-tui # Wikipedia TUI
     # rclone-ui
     rclone-browser
@@ -195,6 +234,7 @@
 
     # new
     opencode
+    nix-search-tv
 
     # Commented out / Possible Deletions
     # nixfmt-rfc-style      # why should delete: Using alejandra instead
